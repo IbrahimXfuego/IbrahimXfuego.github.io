@@ -98,7 +98,7 @@ export default {
         'Created an IoT dashboard with timestamped audit logs, threshold alerts, and remote device controls.'
       ],
       image: 'assets/security.svg', alt: 'Concept illustration of a camera node, remote approval, and access module',
-      caption: 'Concept illustration · not a project photograph', repoUrl: '', demoUrl: ''
+      caption: 'Concept illustration · not a project photograph', repoUrl: 'https://github.com/IbrahimXfuego/secureit-surveillance-access', demoUrl: ''
     },
     {
       id: 'rover', published: true, featured: false, group: 'completed', number: '05',
@@ -116,7 +116,7 @@ export default {
         'Fragmented image payloads for reconstruction; used CRC validation and automated retry requests in the packet handler.'
       ],
       image: 'assets/lora.svg', alt: 'Concept illustration of a rover-to-base wireless telemetry link with image packets',
-      caption: 'Concept illustration · not a project photograph', repoUrl: '', demoUrl: ''
+      caption: 'Concept illustration · not a project photograph', repoUrl: 'https://github.com/IbrahimXfuego/lora-telemetry-image-link', demoUrl: ''
     },
     {
       id: 'human-following', published: true, featured: false, group: 'completed', number: '06',
@@ -130,7 +130,7 @@ export default {
       tags: ['Mobile robotics', 'IR sensors', 'Ultrasonic sensing'],
       resumeBullets: ['Built a human-following robot on a wheeled chassis, integrating IR sensors and ultrasonic distance sensing.'],
       image: 'assets/following.svg', alt: 'Concept illustration of a wheeled robot using sensors to follow a person',
-      caption: 'Concept illustration · not a project photograph', repoUrl: '', demoUrl: ''
+      caption: 'Concept illustration · not a project photograph', repoUrl: 'https://github.com/IbrahimXfuego/arduino-human-following-robot', demoUrl: ''
     },
 
   ],
