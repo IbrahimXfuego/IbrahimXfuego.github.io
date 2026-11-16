@@ -80,7 +80,7 @@ export default {
       ],
       image: 'assets/tracker.svg', alt: 'Conceptual pan–tilt camera mechanism with a tracking target',
       caption: 'Concept illustration · not a project photograph',
-      repoUrl: '', demoUrl: ''
+      repoUrl: 'https://github.com/IbrahimXfuego/pan-tilt-face-tracking', demoUrl: ''
     },
     {
       id: 'surveillance', published: true, featured: false, group: 'completed', number: '04',
