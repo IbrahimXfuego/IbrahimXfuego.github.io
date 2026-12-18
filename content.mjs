@@ -47,20 +47,20 @@ export default {
       repoUrl: '', demoUrl: ''
     },
     {
-      id: 'vision-estimation', published: true, featured: true, number: '02', group: 'building',
-      title: 'Vision & Estimation Tracking System', status: 'In progress',
-      category: 'VISION + ESTIMATION',
-      description: 'An in-progress upgrade of my original pan–tilt prototype, exploring vision and estimation for tracking.',
+      id: 'ros-nav', published: true, featured: false, number: '02', group: 'completed',
+      title: 'Multi-Robot Exploration with ROS 2', status: 'Completed simulation',
+      category: 'AUTONOMOUS NAVIGATION',
+      description: 'Two simulated TurtleBot3 Burgers autonomously explore an indoor office, build a shared map, and coordinate which areas to explore next.',
       bullets: [
-        'Building on the completed camera-based pan–tilt tracking prototype.',
-        'Exploring how visual observations and estimates of motion can inform tracking.',
-        'Current focus: defining the upgraded tracking approach and its evaluation.'
+        'Ran independent SLAM Toolbox and Nav2 stacks for each robot in Gazebo.',
+        'Aligned and fused occupancy maps, then ranked exploration frontiers by A* travel cost.',
+        'Assigned separate goals to both robots and benchmarked coordinated exploration against independent exploration.'
       ],
-      tags: ['Computer vision', 'Estimation', 'Motion control'],
-      resumeBullets: ['Developing an upgrade of the completed pan-tilt prototype, exploring visual observations and motion estimation for tracking. Currently in early development.'],
-      image: 'assets/estimation.svg', alt: 'Concept diagram linking visual observations, motion estimation, and tracking control',
-      caption: 'Concept illustration · development direction',
-      repoUrl: '', demoUrl: ''
+      tags: ['ROS 2', 'Gazebo', 'Nav2', 'SLAM Toolbox', 'A*'],
+      resumeBullets: ['Built and benchmarked a ROS 2 simulation in which two TurtleBot3 robots fuse occupancy maps and coordinate frontier exploration.'],
+      image: 'assets/ros-nav.webp', alt: 'Gazebo view of the simulated indoor office used for multi-robot exploration',
+      caption: 'Gazebo simulation · indoor office',
+      repoUrl: 'https://github.com/IbrahimXfuego/ros-nav', demoUrl: ''
     },
     {
       id: 'tracking', published: true, featured: false, number: '03', group: 'completed',
