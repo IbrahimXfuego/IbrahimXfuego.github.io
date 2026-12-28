@@ -28,7 +28,7 @@ styles = {
     'name': ParagraphStyle('Name', fontName=bold, fontSize=23, leading=27, spaceAfter=4, textColor=colors.black),
     'contact': ParagraphStyle('Contact', fontName=regular, fontSize=8.3, leading=12, spaceAfter=2, textColor=colors.HexColor('#333333')),
     'body': ParagraphStyle('Body', fontName=regular, fontSize=9, leading=12.6, spaceAfter=4, textColor=colors.HexColor('#202020')),
-    'section': ParagraphStyle('Section', fontName=bold, fontSize=10.2, leading=13, spaceBefore=9, spaceAfter=5, textColor=colors.black),
+    'section': ParagraphStyle('Section', fontName=bold, fontSize=10.2, leading=13, spaceBefore=7, spaceAfter=4, textColor=colors.black),
     'project': ParagraphStyle('Project', fontName=bold, fontSize=9.3, leading=12.5, spaceBefore=4, spaceAfter=3, textColor=colors.black),
     'bullet': ParagraphStyle('Bullet', fontName=regular, fontSize=9, leading=12.5, leftIndent=10, firstLineIndent=-8, spaceAfter=3, textColor=colors.HexColor('#202020')),
 }
@@ -39,15 +39,15 @@ def para(s, style='body'):
 def text(s, style='body'):
     return para(clean(s), style)
 def bullet(s):
-    return para('&#8226; ' + clean(s), 'bullet')
+    return para('&#8226; ' + clean(s).replace('100% confirmed command accuracy','<b>100% confirmed command accuracy</b>'), 'bullet')
 def section(name):
     story.append(text(name.upper(), 'section'))
 
-out = Path('assets/ibrahim-mallick-resume.pdf')
+out = Path('assets/mohammed-ibrahim-resume.pdf')
 out.parent.mkdir(exist_ok=True)
 doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=40, rightMargin=40, topMargin=33, bottomMargin=32,
-    title='Ibrahim Mallick Resume', author='Ibrahim Mallick', subject='Robotics and embedded systems engineering resume', pageCompression=1)
-story = [text(p['name'],'name')]
+    title=p['resumeName']+' Resume', author=p['resumeName'], subject='Robotics and embedded systems engineering resume', pageCompression=1)
+story = [text(p['resumeName'],'name')]
 links = [(p['siteUrl'],'Portfolio'),(f"mailto:{p['email']}",p['email']), (p['linkedin'],'LinkedIn'), (p['github'],'github.com/IbrahimXfuego')]
 story.append(para('  |  '.join(f'<a href="{escape(url, {chr(34): "&quot;"})}" color="#222222">{clean(label)}</a>' for url,label in links if url),'contact'))
 story.append(Spacer(1,7))
@@ -55,13 +55,14 @@ story.append(text(data['resume']['summary']))
 section('Education')
 story.append(para(f'<b>{clean(p["institution"])}</b> | {clean(p["university"])}', 'body'))
 story.append(text(f'{p["degree"]} | {p["honours"]} | Expected {p["graduation"]}'))
+story.append(para(f'<b>Semester average (1–6) | {clean(p["semesterMean"])}</b>'))
 section('Experience')
 story.append(para(f'<b>{clean(data["experience"]["role"])}</b> | Defence startup | Current', 'body'))
 story.append(bullet(data['experience']['handsOn']))
 story.append(bullet('Exposure to motion modes and trajectory generation, motor-control concepts, Isaac Sim, computer vision, electronics testing, and system integration.'))
 section('Research')
 story.append(para('<b>Single-channel EMG gesture classification on ESP32-S3</b> | Zenodo preprint'))
-story.append(bullet('Published as Mohammed Ibrahim. Compared single-channel classifiers and combined Extra Trees, spectral LDA and a transfer-assisted logistic classifier for five gestures.'))
+story.append(bullet('Compared single-channel classifiers and combined Extra Trees, spectral LDA and a transfer-assisted logistic classifier for five gestures.'))
 story.append(para('<a color="#125472" href="https://doi.org/10.5281/zenodo.25649539">doi.org/10.5281/zenodo.25649539</a> | <a color="#125472" href="https://github.com/IbrahimXfuego/single-channel-emg-esp32">Model and firmware</a>'))
 def heading(project):
     title=clean(project['title'])

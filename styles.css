@@ -29,3 +29,10 @@
 .milestones strong{display:block;font-size:15px;margin:4px 0}
 .project-body .milestones p,.project-body .demo-note{font-size:13px;color:var(--muted);line-height:1.55;margin:5px 0}
 #prosthetic video{width:100%;aspect-ratio:1152/608;border-radius:10px}
+
+.project-result{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.project-result strong{color:var(--accent);font-size:clamp(32px,3vw,44px);letter-spacing:-.05em}
+.project-result b{font-size:14px}
+.project-body .project-result p{font-size:12px;line-height:1.5;margin:5px 0 0}
+.grade strong{color:var(--accent)}
+@media(max-width:600px){.project-result{align-items:flex-start;flex-direction:column;gap:6px}}

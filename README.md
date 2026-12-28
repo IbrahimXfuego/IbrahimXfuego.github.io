@@ -33,7 +33,7 @@ The circular hero profile image uses `profile.avatar` and `profile.avatarAlt`. R
 
 For a video, add its real HTTPS URL to the project’s `demoUrl`; a working demo link then appears. You can link a locally stored `assets/` video too. Keep large videos outside the repository when possible.
 
-The updated resume is included as `assets/ibrahim-mallick-resume.pdf`. To replace it, copy your approved PDF into `assets/` and set `profile.resume` to its path. The build checks that it exists. The older resume is not published.
+The updated resume is included as `assets/mohammed-ibrahim-resume.pdf`. To replace it, copy your approved PDF into `assets/` and set `profile.resume` to its path. The build checks that it exists. The older resume is not published.
 
 ## Add projects and GitHub repositories
 

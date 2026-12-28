@@ -3,6 +3,8 @@ export default {
   theme: 'cyan',
   profile: {
     name: 'Ibrahim Mallick',
+    resumeName: 'Mohammed Ibrahim',
+    semesterMean: '9.43/10',
     degree: 'B.E. Electronics & Computer Science',
     university: 'Mumbai University',
     institution: 'Rizvi College of Engineering',
@@ -13,7 +15,7 @@ export default {
     linkedin: 'https://www.linkedin.com/in/mohammed-ibrahim-2315b534b',
     instagram: 'https://www.instagram.com/ibrahim_fuego/',
     github: 'https://github.com/IbrahimXfuego',
-    resume: 'assets/ibrahim-mallick-resume.pdf',
+    resume: 'assets/mohammed-ibrahim-resume.pdf',
     photo: '', // Example: assets/portrait.webp
     avatar: 'assets/ibrahim-profile.webp',
     avatarAlt: 'Portrait of Ibrahim Mallick',
@@ -28,6 +30,7 @@ export default {
   projects: [
     {
       id: 'prosthetic', published: true, featured: true, number: '01', group: 'building',
+      highlight: ['100%', '40/40 correct final commands', 'Rest, Open, Close and Point after confirmation in the recent replay. Across both sessions, 77/80 (96.25%). The five-gesture result across sessions was 86/100.'],
       title: 'EMG-Controlled Prosthetic Hand', status: 'In progress',
       category: 'EMBEDDED ROBOTICS',
       description: 'I replayed recorded muscle signals through a physical ESP32-S3 to control a simulated hand. The InMoov hand is printed. Motor integration comes next.',
@@ -42,12 +45,12 @@ export default {
       bullets: [],
       tags: ['ESP32-S3', 'sEMG', 'PyBullet', 'TinyML'],
       resumeBullets: [
-        'Deployed my single-channel EMG ensemble on an ESP32-S3. All 10,748 replay decisions matched Python, with 9.68 ms median inference time.',
-        'Controlled a 15-joint PyBullet hand and reached 82/100 target poses on recorded trials. Printed the InMoov hand for physical integration.'
+        'Drove a 15-joint PyBullet hand using ESP32-S3 inference. All 10,748 replay decisions matched Python (9.68 ms median compute time).',
+        'Achieved 100% confirmed command accuracy on the recent four-gesture replay subset (40/40), 77/80 across sessions and 86/100 for all five gestures. Printed the InMoov hand.'
       ],
       image: 'assets/hand.svg', alt: 'Illustration of the signal path to the prosthetic hand',
       caption: 'Design illustration · physical integration pending',
-      repoUrl: 'https://github.com/IbrahimXfuego/emg-robotic-hand-hil', demoUrl: 'assets/grasp-demo.mp4',
+      repoUrl: 'https://github.com/IbrahimXfuego/emg-controlled-robotic-hand', demoUrl: 'assets/grasp-demo.mp4',
       paper: 'https://doi.org/10.5281/zenodo.25649539',
       model: 'https://github.com/IbrahimXfuego/single-channel-emg-esp32'
     },

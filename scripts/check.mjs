@@ -34,3 +34,5 @@ console.log('Passed: assets, anchors, optional links, publication flags, content
 assert.equal((html.match(/aria-current="step"/g)||[]).length,1);
 assert(html.includes('Hardware-in-the-loop tested') && html.includes('InMoov'));
 assert(html.includes('id="gimbal"') && html.includes('assets/grasp-demo.mp4'));
+
+assert(html.includes('40/40 correct final commands') && html.includes(data.profile.semesterMean));
