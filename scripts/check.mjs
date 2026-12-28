@@ -30,3 +30,7 @@ assert(html.includes('<style id="portfolio-theme">'), 'Selected palette is inclu
 const workflow=await readFile('.github/workflows/deploy.yml','utf8');
 assert(workflow.includes('branches: [main]') && workflow.includes('actions/deploy-pages@v4'));
 console.log('Passed: assets, anchors, optional links, publication flags, content exclusions, accessibility styles, and Pages workflow.');
+
+assert.equal((html.match(/aria-current="step"/g)||[]).length,1);
+assert(html.includes('Hardware-in-the-loop tested') && html.includes('InMoov'));
+assert(html.includes('id="gimbal"') && html.includes('assets/grasp-demo.mp4'));

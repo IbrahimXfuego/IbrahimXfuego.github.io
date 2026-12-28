@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650" role="img" aria-labelledby="title desc">
+<title id="title">USB replay and the separate single-channel sensor circuit</title>
+<desc id="desc">USB connects host to ESP32-S3 for replay. Separate off-body acquisition schematic shows split supply, common return and GPIO6 divider.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#eef6ff;font-size:19px}.tag{fill:#5ddbd0;font-size:16px;letter-spacing:2px;font-weight:bold}.head{font-size:26px;font-weight:bold}.dim{fill:#bed0df;font-size:17px}.box{fill:#192f44;stroke:#44607b;stroke-width:1.5;rx:14}.wire{stroke:#5ddbd0;stroke-width:3;fill:none}</style>
+<rect width="1120" height="650" rx="20" fill="#0c1929"/>
+<text x="36" y="41" class="tag">01    /    HARDWARE-IN-THE-LOOP REPLAY</text>
+<rect class="box" x="36" y="66" width="315" height="102"/><rect class="box" x="763" y="66" width="320" height="102"/>
+<text x="58" y="105" class="head">Laptop</text><text x="58" y="140" class="dim">Recorded ADC + PyBullet</text>
+<text x="786" y="105" class="head">ESP32-S3</text><text x="786" y="140" class="dim">Native USB-C  /  V600 firmware</text>
+<path class="wire" d="M351 107H761l-12 -7m12 7-12 7M763 135H353l12 -7m-12 7 12 7"/>
+<text x="556" y="94" text-anchor="middle">USB data cable · 1,110 samples</text><text x="556" y="163" text-anchor="middle" class="dim">Predicted class + timings</text>
+<text x="36" y="209">USB only. Leave the V3, electrodes, batteries and motor hardware disconnected.</text>
+<path d="M36 239H1083" stroke="#36506b"/>
+<text x="36" y="279" class="tag">02    /    HISTORICAL INPUT CIRCUIT    ·    SEPARATE OFF-BODY BENCH SETUP</text>
+<rect class="box" x="262" y="331" width="190" height="186"/><text class="head" x="329" y="367">V3</text>
+<text x="36" y="365">Battery A +</text><text x="36" y="425">A − joined to B +</text><text x="36" y="487">Battery B −</text>
+<path class="wire" d="M167 359H262M198 419H262M167 481H262M222 419V549H1012V463M452 390H507l8 -10 14 20 14 -20 14 20 14 -20 8 10H934M655 390V423l-10 8 20 14 -20 14 20 14 -20 14 10 8V549M814 390V452M794 452H834M794 465H834M814 465V549"/>
+<text x="279" y="365">+Vs</text><text x="279" y="425">GND</text><text x="279" y="487">−Vs</text><text x="398" y="395">SIG</text>
+<text x="506" y="356">27 kΩ</text><text x="683" y="464">10 kΩ</text><text x="841" y="465">100 nF</text>
+<rect class="box" x="934" y="328" width="150" height="135"/>
+<text x="949" y="358">ESP32-S3</text><text x="949" y="396">GPIO6</text><text x="986" y="449">GND</text>
+<g fill="#5ddbd0"><circle cx="222" cy="419" r="6"/><circle cx="655" cy="390" r="6"/><circle cx="814" cy="390" r="6"/><circle cx="655" cy="549" r="6"/><circle cx="814" cy="549" r="6"/></g>
+<text x="232" y="577" class="dim">Common ground · battery midpoint, both V3 GND pins, divider return and ESP32 GND</text>
+<text x="36" y="619" class="dim">Two 9 V batteries. The negative rail is separate from ground. The divider provides no electrical isolation.</text></svg>

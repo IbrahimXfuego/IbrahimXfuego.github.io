@@ -28,26 +28,45 @@ export default {
   projects: [
     {
       id: 'prosthetic', published: true, featured: true, number: '01', group: 'building',
-      title: 'TinyML Adaptive Prosthetic Hand', status: 'In progress',
-      category: 'EMBEDDED INTELLIGENCE',
-      description: 'From muscle signals to meaningful motion. Exploring an EMG-controlled hand with machine learning at the edge.',
-      bullets: [
-        'Developing a pipeline for EMG acquisition, signal processing, gesture classification, and hand actuation.',
-        'Targeting open, close, point, and pinch gestures, with a fifth gesture to be finalized.',
-        'Exploring compact models for on-device inference.',
-        'Working toward repeatable evaluation of recognition, response time, and practical usability. Adaptive behaviour remains a development objective.'
+      title: 'EMG-Controlled Prosthetic Hand', status: 'In progress',
+      category: 'EMBEDDED ROBOTICS',
+      description: 'I replayed recorded muscle signals through a physical ESP32-S3 to control a simulated hand. The InMoov hand is printed. Motor integration comes next.',
+      timeline: [
+        ['done','Single-channel EMG','Compared classifiers for five gestures using recordings from my forearm.'],
+        ['done','On-device inference','Deployed my frozen ensemble on the ESP32-S3 and published the model and preprint.'],
+        ['done','3D printing','Printed the hand using the InMoov design by Gaël Langevin.'],
+        ['current','Hardware-in-the-loop tested','The ESP32 matched the Python reference on 10,748 replay updates. The PyBullet hand reached the correct pose in 82 of 100 trials.'],
+        ['next','Physical integration','Assemble tendons, connect the servo driver and calibrate finger travel.'],
+        ['next','Physical grasp tests','Measure grip, release and motion timing on the assembled hand.']
       ],
-      tags: ['EMG', 'TinyML', 'Signal processing', 'Embedded systems'],
+      bullets: [],
+      tags: ['ESP32-S3', 'sEMG', 'PyBullet', 'TinyML'],
       resumeBullets: [
-        'Developing an EMG acquisition, signal-processing, gesture-classification, and actuation pipeline for a prosthetic hand.',
-        'Exploring compact on-device models and five target gestures. Adaptive behaviour and performance evaluation remain development objectives.'
+        'Deployed my single-channel EMG ensemble on an ESP32-S3. All 10,748 replay decisions matched Python, with 9.68 ms median inference time.',
+        'Controlled a 15-joint PyBullet hand and reached 82/100 target poses on recorded trials. Printed the InMoov hand for physical integration.'
       ],
-      image: 'assets/hand.svg', alt: 'Conceptual line illustration of an articulated hand and signal pathway',
-      caption: 'Concept illustration · not a completed build',
-      repoUrl: '', demoUrl: ''
+      image: 'assets/hand.svg', alt: 'Illustration of the signal path to the prosthetic hand',
+      caption: 'Design illustration · physical integration pending',
+      repoUrl: 'https://github.com/IbrahimXfuego/emg-robotic-hand-hil', demoUrl: 'assets/grasp-demo.mp4',
+      paper: 'https://doi.org/10.5281/zenodo.25649539',
+      model: 'https://github.com/IbrahimXfuego/single-channel-emg-esp32'
     },
     {
-      id: 'ros-nav', published: true, featured: false, number: '02', group: 'completed',
+      id: 'gimbal', published: true, featured: true, number: '02', group: 'building',
+      title: 'Predictive Camera Gimbal', status: 'In progress', category: 'VISION + CONTROL',
+      description: 'Can a camera follow a target more closely by predicting where it will be when the motor responds? I’m testing this on a single pan axis.',
+      bullets: [
+        'Built a colour tracker for ESP32-CAM frames and a serial reader for MPU6050 gyroscope measurements.',
+        'Tested timestamp handling, prediction and pan limits with synthetic inputs. Camera and IMU synchronization on hardware is next.',
+        'I plan to compare direct tracking and delay compensation on the same target path.'
+      ],
+      tags: ['Python', 'OpenCV', 'ESP32-CAM', 'MPU6050'],
+      resumeBullets: ['Built a one-axis camera tracking pipeline with gyroscope input and constant-velocity prediction. Tested timing and pan limits on synthetic data.'],
+      image: 'assets/estimation.svg', alt: 'Measured and estimated target paths for camera control',
+      caption: 'Prediction concept · hardware tests pending', repoUrl: '', demoUrl: ''
+    },
+    {
+      id: 'ros-nav', published: true, featured: false, number: '03', group: 'completed',
       title: 'Multi-Robot Exploration with ROS 2', status: 'Completed simulation',
       category: 'AUTONOMOUS NAVIGATION',
       description: 'Two simulated TurtleBot3 Burgers autonomously explore an indoor office, build a shared map, and coordinate which areas to explore next.',
@@ -57,13 +76,13 @@ export default {
         'Assigned separate goals to both robots and benchmarked coordinated exploration against independent exploration.'
       ],
       tags: ['ROS 2', 'Gazebo', 'Nav2', 'SLAM Toolbox', 'A*'],
-      resumeBullets: ['Built and benchmarked a ROS 2 simulation in which two TurtleBot3 robots fuse occupancy maps and coordinate frontier exploration.'],
+      resumeBullets: ['Coordinated two TurtleBot3 robots in Gazebo using Nav2, SLAM Toolbox and A* frontier costs. Benchmarked shared-map exploration against independent navigation.'],
       image: 'assets/ros-nav.webp', alt: 'Gazebo view of the simulated indoor office used for multi-robot exploration',
       caption: 'Gazebo simulation · indoor office',
       repoUrl: 'https://github.com/IbrahimXfuego/ros-nav', demoUrl: ''
     },
     {
-      id: 'tracking', published: true, featured: false, number: '03', group: 'completed',
+      id: 'tracking', published: true, featured: false, number: '04', group: 'completed',
       title: 'Vision-Based Pan–Tilt Tracking', status: 'Completed prototype',
       category: 'VISION + MOTION',
       description: 'A camera-based face tracker that connects computer vision to a two-axis servo mechanism.',
@@ -83,7 +102,7 @@ export default {
       repoUrl: 'https://github.com/IbrahimXfuego/pan-tilt-face-tracking', demoUrl: ''
     },
     {
-      id: 'surveillance', published: true, featured: false, group: 'completed', number: '04',
+      id: 'surveillance', published: true, featured: false, group: 'completed', number: '05',
       title: 'Smart Surveillance & Access Control', status: 'Completed hackathon prototype', category: 'IOT + ACCESS CONTROL',
       description: 'An ESP32-CAM and ESP8266 security prototype connecting camera streaming, remote authorization, and access-event monitoring.',
       bullets: [
@@ -101,7 +120,7 @@ export default {
       caption: 'Concept illustration · not a project photograph', repoUrl: 'https://github.com/IbrahimXfuego/secureit-surveillance-access', demoUrl: ''
     },
     {
-      id: 'rover', published: true, featured: false, group: 'completed', number: '05',
+      id: 'rover', published: true, featured: false, group: 'completed', number: '06',
       title: 'LoRa Rover Telemetry & Image Transfer', status: 'Completed prototype', category: 'WIRELESS + TELEMETRY',
       description: 'A LoRa communication prototype for rover telemetry and packet-based image transmission using ESP32 and ESP32-CAM.',
       bullets: [
@@ -119,7 +138,7 @@ export default {
       caption: 'Concept illustration · not a project photograph', repoUrl: 'https://github.com/IbrahimXfuego/lora-telemetry-image-link', demoUrl: ''
     },
     {
-      id: 'human-following', published: true, featured: false, group: 'completed', number: '06',
+      id: 'human-following', published: true, featured: false, group: 'completed', number: '07',
       title: 'Human-Following Robot', status: 'Completed prototype', category: 'MOBILE ROBOTICS + SENSING',
       description: 'A wheeled human-following robot combining a chassis, IR sensors, and ultrasonic sensing.',
       bullets: [
@@ -136,8 +155,8 @@ export default {
   ],
   skills: [
     { number: '01', name: 'Embedded & electronics', note: 'Hands-on tools & interfaces', items: ['Embedded C/C++', 'Arduino · ESP8266 · ESP32-CAM', 'STM32F103 / Blue Pill', 'GPIO · ADC · timers · PWM', 'Interrupts · UART', 'Sensor & actuator interfacing', 'PlatformIO · ST-LINK · oscilloscope'] },
-    { number: '02', name: 'Robotics & controls', note: 'Hands-on communication; control concepts & exposure', items: ['EtherCAT · SOEM', 'Multiple actuators · SDO / PDO', 'SYNC0 synchronization', 'Jetson-to-actuator communication', 'CAN bus · RS-422', 'PID · CSP / CSV motion modes', 'Ruckig · Isaac Sim · FOC concepts'] },
-    { number: '03', name: 'Sensing & intelligence', note: 'Building on project experience', items: ['Python · OpenCV', 'Camera-based tracking', 'Jetson development exposure', 'Learning: estimation & IMU fusion', 'Developing: EMG processing & TinyML'] }
+    { number: '02', name: 'Robotics & controls', note: 'Hands-on communication; control concepts & exposure', items: ['EtherCAT · SOEM', 'Multiple actuators · SDO / PDO', 'SYNC0 synchronization', 'Jetson-to-actuator communication', 'CAN bus · RS-422', 'ROS 2 · Nav2 · Gazebo', 'PID · CSP / CSV motion modes', 'Ruckig · Isaac Sim · FOC concepts'] },
+    { number: '03', name: 'Sensing & intelligence', note: 'Building on project experience', items: ['Python · OpenCV', 'Camera-based tracking', 'Jetson development exposure', 'Learning: estimation & IMU fusion', 'EMG classification & TinyML'] }
   ],
   experience: {
     role: 'Electronics & Control Systems Intern', company: 'Defence startup', period: 'Current',
@@ -146,12 +165,12 @@ export default {
     handsOn: 'Worked with EtherCAT and SOEM to connect Jetson hardware and multiple actuators, including SDO/PDO communication and SYNC0 synchronization.'
   },
   resume: {
-    summary: 'Electronics and Computer Science engineering student with honours in Robotics, graduating in May 2027. Hands-on work with embedded systems, computer vision, EtherCAT/SOEM, and actuator communication; interested in robotics, controls, and intelligent physical systems.',
+    summary: 'Robotics honours student working on embedded inference, multi-robot navigation and actuator communication.',
     skills: [
       ['Embedded', 'Embedded C/C++, Arduino, ESP8266, ESP32-CAM, STM32F103; GPIO, ADC, timers, PWM, interrupts, UART'],
       ['Communication', 'EtherCAT, SOEM, SDO/PDO, SYNC0, Jetson-to-actuator integration; CAN bus and RS-422'],
       ['Vision and controls', 'Python, OpenCV, servo tracking; familiarity with PID, CSP/CSV, Ruckig, Isaac Sim, motor-control and FOC concepts'],
-      ['Tools and learning', 'PlatformIO, oscilloscope, ST-LINK; developing EMG/TinyML skills and exploring estimation']
+      ['Robotics and tools', 'ROS 2, Gazebo, Nav2, PyBullet, PlatformIO, oscilloscope, ST-LINK']
     ]
   },
   interests: [
