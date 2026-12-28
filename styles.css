@@ -36,3 +36,13 @@
 .project-body .project-result p{font-size:12px;line-height:1.5;margin:5px 0 0}
 .grade strong{color:var(--accent)}
 @media(max-width:600px){.project-result{align-items:flex-start;flex-direction:column;gap:6px}}
+
+.parts{margin-top:16px}
+.parts table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;font-size:13px;line-height:1.5}
+.parts caption{padding:22px 0 8px;text-align:left;font-size:14px;font-weight:600;color:var(--accent)}
+.parts th,.parts td{border-bottom:1px solid var(--line);padding:9px 0;vertical-align:top;overflow-wrap:anywhere}
+.parts th{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.parts th:first-child{width:55px}
+.parts td:first-child{color:var(--accent);font:12px/1.6 var(--mono)}
+.parts td span{display:block;color:var(--muted);font-size:12px}
+.parts-download{display:inline-block;padding:18px 0 4px;color:var(--accent);font-size:13px}

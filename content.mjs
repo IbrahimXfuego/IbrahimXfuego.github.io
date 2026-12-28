@@ -55,18 +55,18 @@ export default {
       model: 'https://github.com/IbrahimXfuego/single-channel-emg-esp32'
     },
     {
-      id: 'gimbal', published: true, featured: true, number: '02', group: 'building',
-      title: 'Predictive Camera Gimbal', status: 'In progress', category: 'VISION + CONTROL',
-      description: 'Can a camera follow a target more closely by predicting where it will be when the motor responds? I’m testing this on a single pan axis.',
+      id: 'stabilization', published: true, featured: true, number: '02', group: 'building',
+      title: 'Single-IMU Two-Axis Stabilization', status: 'In progress', category: 'INERTIAL CONTROL',
+      description: 'I’m building a pan and tilt mechanism to hold its orientation as the base moves. A single IMU on the tilt horn measures the motion that remains.',
       bullets: [
-        'Built a colour tracker for ESP32-CAM frames and a serial reader for MPU6050 gyroscope measurements.',
-        'Tested timestamp handling, prediction and pan limits with synthetic inputs. Camera and IMU synchronization on hardware is next.',
-        'I plan to compare direct tracking and delay compensation on the same target path.'
+        'Calibrated the MPU-6500 and checked STM32 timer output using hardware loopback.',
+        'Measured loaded tilt response and ran a first powered comparison between fixed PWM and feedback with pan held stationary.',
+        'Next I’ll repeat the tilt comparison, test both axes and evaluate whether a servo model can improve disturbance estimation and delay compensation.'
       ],
-      tags: ['Python', 'OpenCV', 'ESP32-CAM', 'MPU6050'],
-      resumeBullets: ['Built a one-axis camera tracking pipeline with gyroscope input and constant-velocity prediction. Tested timing and pan limits on synthetic data.'],
-      image: 'assets/estimation.svg', alt: 'Measured and estimated target paths for camera control',
-      caption: 'Prediction concept · hardware tests pending', repoUrl: '', demoUrl: ''
+      tags: ['STM32F103', 'MPU-6500', 'Feedback control', 'System identification'],
+      resumeBullets: ['Calibrated one MPU-6500, verified STM32 PWM by timer loopback and measured loaded tilt response. Compared fixed PWM with feedback in an initial single-axis bench test.'],
+      image: 'assets/stabilization.svg', alt: 'Single IMU mounted on the tilt horn above the pan servo and moving base',
+      caption: 'Two-axis concept · single-axis feedback tested', repoUrl: '', demoUrl: ''
     },
     {
       id: 'ros-nav', published: true, featured: false, number: '03', group: 'completed',
