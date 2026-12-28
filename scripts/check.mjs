@@ -37,13 +37,6 @@ assert(html.includes('id="stabilization"') && html.includes('assets/grasp-demo.m
 
 assert(html.includes('40/40 correct final commands') && html.includes(data.profile.semesterMean));
 
-for (const project of data.projects.filter(p => p.published)) {
-  const card = html.split(`id="${project.id}"`)[1].split('</article>')[0];
-  assert(card.includes('class="parts"') && card.includes('<tbody><tr>'));
-  const file = `assets/${project.id}-components.csv`;
-  assert(card.includes(file));
-  const csv = await readFile('dist/'+file,'utf8');
-  assert.equal(csv.trim().split('\n').length-1, (card.match(/<tr><td>/g)||[]).length);
-}
+assert(!html.includes('class="parts"') && !html.includes('-components.csv'));
+assert(html.includes('MPU-6500') && html.includes('Single-IMU Two-Axis Stabilization'));
 assert(!/predictive camera|gimbal|mpu6050/i.test(html));
-assert(html.includes('STM32F103C6T6A') && html.includes('MPU-6500'));
