@@ -26,11 +26,11 @@ else:
 
 styles = {
     'name': ParagraphStyle('Name', fontName=bold, fontSize=23, leading=27, spaceAfter=4, textColor=colors.black),
-    'contact': ParagraphStyle('Contact', fontName=regular, fontSize=8.3, leading=12, spaceAfter=2, textColor=colors.HexColor('#333333')),
-    'body': ParagraphStyle('Body', fontName=regular, fontSize=9, leading=12.6, spaceAfter=4, textColor=colors.HexColor('#202020')),
-    'section': ParagraphStyle('Section', fontName=bold, fontSize=10.2, leading=13, spaceBefore=7, spaceAfter=4, textColor=colors.black),
-    'project': ParagraphStyle('Project', fontName=bold, fontSize=9.3, leading=12.5, spaceBefore=4, spaceAfter=3, textColor=colors.black),
-    'bullet': ParagraphStyle('Bullet', fontName=regular, fontSize=9, leading=12.5, leftIndent=10, firstLineIndent=-8, spaceAfter=3, textColor=colors.HexColor('#202020')),
+    'contact': ParagraphStyle('Contact', fontName=regular, fontSize=10, leading=12, spaceAfter=2, textColor=colors.HexColor('#333333')),
+    'body': ParagraphStyle('Body', fontName=regular, fontSize=10, leading=12.5, spaceAfter=3, textColor=colors.HexColor('#202020')),
+    'section': ParagraphStyle('Section', fontName=bold, fontSize=11, leading=14, spaceBefore=8, spaceAfter=4, textColor=colors.black),
+    'project': ParagraphStyle('Project', fontName=bold, fontSize=10.2, leading=13, spaceBefore=5, spaceAfter=2, textColor=colors.black),
+    'bullet': ParagraphStyle('Bullet', fontName=regular, fontSize=10, leading=12.5, leftIndent=12, firstLineIndent=-10, spaceAfter=2, textColor=colors.HexColor('#202020')),
 }
 def clean(s):
     return escape(s.replace('–','-').replace('—','-').replace('’',"'").replace('·','|'))
@@ -45,7 +45,7 @@ def section(name):
 
 out = Path('assets/mohammed-ibrahim-resume.pdf')
 out.parent.mkdir(exist_ok=True)
-doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=40, rightMargin=40, topMargin=33, bottomMargin=32,
+doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=32, rightMargin=32, topMargin=33, bottomMargin=32,
     title=p['resumeName']+' Resume', author=p['resumeName'], subject='Robotics and embedded systems engineering resume', pageCompression=1)
 story = [text(p['resumeName'],'name')]
 links = [(p['siteUrl'],'Portfolio'),(f"mailto:{p['email']}",p['email']), (p['linkedin'],'LinkedIn'), (p['github'],'github.com/IbrahimXfuego')]
