@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { mkdir, cp, writeFile, access, rm } from 'node:fs/promises';
 import data from '../content.mjs';
 import {palettes} from '../themes.mjs';
@@ -11,7 +13,10 @@ function href(url) {
   throw new Error(`Unsupported URL: ${url}`);
 }
 const external = (url, label) => url ? `<a href="${href(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>` : '';
-const resume = p.resume ? `<a class="resume-download" href="${href(p.resume)}" download aria-label="Download resume PDF"><span class="resume-file-icon" aria-hidden="true">↓</span><span class="resume-label">Download resume<span class="resume-format">PDF · Robotics & embedded systems</span></span><span class="resume-arrow" aria-hidden="true">↗</span></a>` : '';
+const resumeVersion = p.resume
+  ? createHash('sha256').update(await readFile(p.resume)).digest('hex').slice(0, 12)
+  : '';
+const resume = p.resume ? `<a class="resume-download" href="${href(p.resume)}?v=${resumeVersion}" download aria-label="Download resume PDF"><span class="resume-file-icon" aria-hidden="true">↓</span><span class="resume-label">Download resume<span class="resume-format">PDF · Robotics & embedded systems</span></span><span class="resume-arrow" aria-hidden="true">↗</span></a>` : '';
 const projects = data.projects.filter(x => x.published);
 for (const project of projects) if (project.image) await access(new URL(`../${project.image}`, import.meta.url));
 if (p.resume) await access(new URL(`../${p.resume}`, import.meta.url));

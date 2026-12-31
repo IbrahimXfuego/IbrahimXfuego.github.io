@@ -7,7 +7,7 @@ assert.equal(new Set(ids).size, ids.length, 'Unique anchor IDs');
 for (const [,url] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
   assert(url, 'No empty URLs');
   if (url.startsWith('#')) assert(ids.includes(url.slice(1)), `Anchor ${url} exists`);
-  else if (!/^(https:\/\/|mailto:)/.test(url)) await access(`dist/${url}`);
+  else if (!/^(https:\/\/|mailto:)/.test(url)) await access(`dist/${url.split("?")[0]}`);
 }
 for (const project of data.projects) {
   assert.equal(html.includes(`id="${project.id}"`), project.published, `Publication flag for ${project.id}`);

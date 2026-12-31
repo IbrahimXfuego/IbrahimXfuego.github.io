@@ -69,7 +69,9 @@ def project(key, tech):
     global y
     item = projects[key]
     y -= 2
-    row('<b>'+link(item['repoUrl'], item['title'])+'</b>  |  <i>'+escape(tech)+'</i>', size=11)
+    title = link(item['repoUrl'], item['title'])
+    extra = '  |  ' + link(item['repoUrl'], 'GitHub') if key == 'stabilization' else ''
+    row('<b>'+title+'</b>  |  <i>'+escape(tech)+'</i>'+extra, size=11)
     for detail in item['resumeBullets']:
         row(escape(detail), indent=15, bullet=True)
 
@@ -85,7 +87,7 @@ for label, detail in resume['skills']:
     row(f'<b>{escape(label)}</b>  |  {escape(detail)}')
 section('Experience')
 job = data['experience']
-row('<b>'+escape(job['role'])+'</b>  |  '+escape(job['company'])+'  |  <i>'+escape(job['period'])+'</i>', size=11)
+row('<b>'+escape(job['role'])+'</b>  |  Elsomech Systems Pvt Ltd  |  <i>'+escape(job['period'])+'</i>', size=11)
 row(escape(job['handsOn']), indent=15, bullet=True)
 section('Research and Ongoing Work')
 emg = projects['prosthetic']
