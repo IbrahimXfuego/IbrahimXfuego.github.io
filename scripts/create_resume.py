@@ -1,86 +1,109 @@
-"""Generate the public resume from central content exported as JSON on stdin.
-Requires reportlab. Run through scripts/resume.mjs; no website runtime dependency.
-"""
-import json, sys
+"""Build the one-page portfolio resume from content.mjs via npm run resume."""
+import json
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether
+
+from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
+
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+import os
 
-sys.stdin.reconfigure(encoding='utf-8')
+# Embed a portable serif when available. Times has compatible line metrics.
+face = 'Times-Roman'
+folder = Path(os.getenv('RESUME_FONT_DIR', '/usr/share/fonts/truetype/liberation'))
+variants = ['Regular','Bold','Italic','BoldItalic']
+paths = [folder / f'LiberationSerif-{style}.ttf' for style in variants]
+if all(path.exists() for path in paths):
+    face = 'ResumeSerif'
+    for style, path in zip(variants, paths):
+        pdfmetrics.registerFont(TTFont(face+style, str(path)))
+    pdfmetrics.registerFontFamily(face, *[face+style for style in variants])
+    face += 'Regular'
+
 data = json.load(sys.stdin)
-p = data['profile']
-font_root = Path('C:/Windows/Fonts')
-if (font_root / 'arial.ttf').exists():
-    pdfmetrics.registerFont(TTFont('Resume', str(font_root / 'arial.ttf')))
-    pdfmetrics.registerFont(TTFont('ResumeBold', str(font_root / 'arialbd.ttf')))
-    pdfmetrics.registerFontFamily('Resume', normal='Resume', bold='ResumeBold', italic='Resume', boldItalic='ResumeBold')
-    regular, bold = 'Resume', 'ResumeBold'
-else:
-    regular, bold = 'Helvetica', 'Helvetica-Bold'
+profile = data['profile']
+resume = data['resume']
+projects = {x['id']: x for x in data['projects'] if x['published']}
+out = Path(profile['resume'])
+pdf = Canvas(str(out), pagesize=letter, invariant=True)
+pdf.setTitle(profile['resumeName'] + ' | Embedded Systems and Robotics')
+pdf.setAuthor(profile['resumeName'])
+width, height = letter
+margin = 37
+inner = width - 2 * margin
+y = height - 27
 
-styles = {
-    'name': ParagraphStyle('Name', fontName=bold, fontSize=23, leading=27, spaceAfter=4, textColor=colors.black),
-    'contact': ParagraphStyle('Contact', fontName=regular, fontSize=10, leading=12, spaceAfter=2, textColor=colors.HexColor('#333333')),
-    'body': ParagraphStyle('Body', fontName=regular, fontSize=10, leading=12.5, spaceAfter=3, textColor=colors.HexColor('#202020')),
-    'section': ParagraphStyle('Section', fontName=bold, fontSize=11, leading=14, spaceBefore=8, spaceAfter=4, textColor=colors.black),
-    'project': ParagraphStyle('Project', fontName=bold, fontSize=10.2, leading=13, spaceBefore=5, spaceAfter=2, textColor=colors.black),
-    'bullet': ParagraphStyle('Bullet', fontName=regular, fontSize=10, leading=12.5, leftIndent=12, firstLineIndent=-10, spaceAfter=2, textColor=colors.HexColor('#202020')),
-}
-def clean(s):
-    return escape(s.replace('–','-').replace('—','-').replace('’',"'").replace('·','|'))
-def para(s, style='body'):
-    return Paragraph(s, styles[style])
-def text(s, style='body'):
-    return para(clean(s), style)
-def bullet(s):
-    return para('&#8226; ' + clean(s).replace('100% confirmed command accuracy','<b>100% confirmed command accuracy</b>'), 'bullet')
-def section(name):
-    story.append(text(name.upper(), 'section'))
 
-out = Path('assets/mohammed-ibrahim-resume.pdf')
-out.parent.mkdir(exist_ok=True)
-doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=32, rightMargin=32, topMargin=33, bottomMargin=32,
-    title=p['resumeName']+' Resume', author=p['resumeName'], subject='Robotics and embedded systems engineering resume', pageCompression=1)
-story = [text(p['resumeName'],'name')]
-links = [(p['siteUrl'],'Portfolio'),(f"mailto:{p['email']}",p['email']), (p['linkedin'],'LinkedIn'), (p['github'],'github.com/IbrahimXfuego')]
-story.append(para('  |  '.join(f'<a href="{escape(url, {chr(34): "&quot;"})}" color="#222222">{clean(label)}</a>' for url,label in links if url),'contact'))
-story.append(Spacer(1,7))
-story.append(text(data['resume']['summary']))
-section('Education')
-story.append(para(f'<b>{clean(p["institution"])}</b> | {clean(p["university"])}', 'body'))
-story.append(text(f'{p["degree"]} | {p["honours"]} | Expected {p["graduation"]}'))
-story.append(para(f'<b>Semester average (1–6) | {clean(p["semesterMean"])}</b>'))
+def row(markup, *, size=10.6, gap=2.1, indent=0, center=False, bullet=False):
+    global y
+    style = ParagraphStyle('resume', fontName=face, fontSize=size,
+                           leading=size * 1.15, alignment=1 if center else 0,
+                           leftIndent=indent, bulletIndent=indent-10,
+                           bulletFontName=face, bulletFontSize=10)
+    paragraph = Paragraph(markup, style, bulletText='•' if bullet else None)
+    _, h = paragraph.wrap(inner, height)
+    y -= h
+    paragraph.drawOn(pdf, margin, y)
+    y -= gap
+
+
+def link(url, label):
+    return f'<a href="{escape(url)}"><u>{escape(label)}</u></a>'
+
+
+def section(label):
+    global y
+    y -= 8
+    row('<b>'+escape(label)+'</b>', size=13, gap=2)
+    pdf.setLineWidth(.55)
+    pdf.line(margin, y, width-margin, y)
+    y -= 5
+
+
+def project(key, tech):
+    global y
+    item = projects[key]
+    y -= 2
+    row('<b>'+link(item['repoUrl'], item['title'])+'</b>  |  <i>'+escape(tech)+'</i>', size=11)
+    for detail in item['resumeBullets']:
+        row(escape(detail), indent=15, bullet=True)
+
+
+row('<b>'+escape(profile['resumeName'])+'</b>', size=25, center=True)
+contacts = [('mailto:'+profile['email'],profile['email']), (profile['siteUrl'],'Portfolio'),
+            (profile['linkedin'],'LinkedIn'), (profile['github'],'GitHub')]
+row('Thane, Maharashtra  |  '+'  |  '.join(link(*p) for p in contacts), center=True, size=10)
+section('Professional Summary')
+row(escape(resume['summary']))
+section('Technical Skills')
+for label, detail in resume['skills']:
+    row(f'<b>{escape(label)}</b>  |  {escape(detail)}')
 section('Experience')
-story.append(para(f'<b>{clean(data["experience"]["role"])}</b> | Defence startup | Current', 'body'))
-story.append(bullet(data['experience']['handsOn']))
-story.append(bullet('Exposure to motion modes and trajectory generation, motor-control concepts, Isaac Sim, computer vision, electronics testing, and system integration.'))
-section('Research')
-story.append(para('<b>Single-channel EMG gesture classification on ESP32-S3</b> | Zenodo preprint'))
-story.append(bullet('Compared single-channel classifiers and combined Extra Trees, spectral LDA and a transfer-assisted logistic classifier for five gestures.'))
-story.append(para('<a color="#125472" href="https://doi.org/10.5281/zenodo.25649539">doi.org/10.5281/zenodo.25649539</a> | <a color="#125472" href="https://github.com/IbrahimXfuego/single-channel-emg-esp32">Model and firmware</a>'))
-def heading(project):
-    title=clean(project['title'])
-    if project['repoUrl']:
-        title=f'<a href="{escape(project["repoUrl"])}" color="#125472">{title}</a>'
-    return para(title+' | '+clean(project['status']),'project')
-section('Projects in progress')
-for project in data['projects']:
-    if not project.get('published') or project.get('group') != 'building': continue
-    items=[heading(project)]
-    items += [bullet(s) for s in project['resumeBullets']]
-    story.append(KeepTogether(items))
-section('Selected completed projects')
-for project in data['projects']:
-    if project.get('published') and project.get('id') in ('ros-nav','tracking','rover'):
-        story.append(KeepTogether([heading(project)] + [bullet(s) for s in project['resumeBullets']]))
-section('Technical skills')
-for label, detail in data['resume']['skills']:
-    story.append(para(f'<b>{clean(label)}:</b> {clean(detail)}'))
-doc.build(story)
-print(f'Created {out}')
+job = data['experience']
+row('<b>'+escape(job['role'])+'</b>  |  '+escape(job['company'])+'  |  <i>'+escape(job['period'])+'</i>', size=11)
+row(escape(job['handsOn']), indent=15, bullet=True)
+section('Completed Projects')
+project('stabilization', 'STM32F103, MPU-6500, Embedded C')
+project('tracking', 'Python, OpenCV, Arduino Uno')
+project('ros-nav', 'Nav2, SLAM Toolbox, Gazebo')
+project('rover', 'ESP32, ESP32-CAM, LoRa')
+project('surveillance', 'ESP8266, ESP32-CAM, Telegram')
+section('Research and Ongoing Work')
+emg = projects['prosthetic']
+row('<b>'+escape(emg['title'])+'</b>  |  ESP32-S3, TinyML, PyBullet  |  '+
+    '  /  '.join(link(emg[k],label) for k,label in [('repoUrl','Code'),('paper','Paper'),('model','ML model')]),size=11)
+for s in emg['resumeBullets']:
+    row(escape(s), indent=15, bullet=True)
+section('Education')
+row('<b>'+escape(profile['institution'])+'</b>  |  '+escape(profile['university'])+'  |  Expected '+profile['graduation'])
+row(escape(profile['degree'])+'  |  '+profile['honours']+'  |  Semester average (1–6) '+profile['semesterMean'])
+row('<b>Certification</b>  |  NPTEL Robotics (2025)')
+if y < 23:
+    raise ValueError(f'Resume exceeds one page. Bottom margin {y:.1f} pt')
+pdf.save()
+print(f'Created {out} with {y:.1f} pt bottom margin')

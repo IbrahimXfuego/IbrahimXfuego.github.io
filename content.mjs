@@ -36,8 +36,8 @@ export default {
       bullets: [],
       tags: ['ESP32-S3', 'sEMG', 'PyBullet', 'TinyML'],
       resumeBullets: [
-        'Drove a 15-joint PyBullet hand using ESP32-S3 inference. All 10,748 replay decisions matched Python (9.68 ms median compute time).',
-        'Achieved 100% confirmed command accuracy on the recent four-gesture replay subset (40/40), 77/80 across sessions and 86/100 for all five gestures. Printed the InMoov hand.'
+        'Deployed a single-channel EMG classifier on an ESP32-S3 to control a 15-joint simulated hand. All 10,748 replay decisions matched the Python reference, with a median compute time of 9.68 ms.',
+        'Classified 86 of 100 five-gesture trials correctly across two sessions. Printed the InMoov hand for motor integration.'
       ],
       image: 'assets/hand.svg', alt: 'Illustration of the signal path to the prosthetic hand',
       caption: 'Design illustration · physical integration pending',
@@ -46,8 +46,8 @@ export default {
       model: 'https://github.com/IbrahimXfuego/single-channel-emg-esp32'
     },
     {
-      id: 'stabilization', published: true, featured: true, number: '02', group: 'building',
-      title: 'Single-IMU Two-Axis Stabilization', status: 'Tested prototype', category: 'INERTIAL CONTROL',
+      id: 'stabilization', published: true, featured: false, number: '02', group: 'completed',
+      title: 'Single-IMU Two-Axis Stabilization', status: 'Completed prototype', category: 'INERTIAL CONTROL',
       description: 'I built a two-axis gimbal that uses one IMU to keep a pointer aimed in its starting direction as the base moves.',
       bullets: [
         'Ran a quaternion-based error-state Kalman filter on the STM32 to estimate orientation and gyro bias.',
@@ -55,7 +55,8 @@ export default {
         'Recorded 2.69° pan and 2.10° tilt RMS pointing error over one 62.56-second hand-driven trial, estimated by the onboard IMU.'
       ],
       tags: ['STM32F103', 'MPU-6500', 'Embedded C', 'QB-ESKF'],
-      resumeBullets: ['Built a single-IMU pan–tilt stabilizer with an embedded quaternion estimator and delay compensation. Tested both axes under power.'],
+      resumeBullets: ['Built a pan–tilt gimbal using one MPU-6500 and an STM32F103. Implemented a quaternion error-state Kalman filter, servo delay compensation and PI control in C.',
+        'Recorded RMS pointing errors of 2.69° in pan and 2.10° in tilt during a 62.6-second powered trial, using the onboard attitude estimate.'],
       image: 'assets/stabilization.jpg', alt: 'Move the base and watch the wooden pointer as the servos compensate.',
       caption: 'Move the base and watch the wooden pointer as the servos compensate.', repoUrl: 'https://github.com/IbrahimXfuego/Single-IMU-Two-Axis-Stabilization', demoUrl: 'assets/stabilization.mp4'
     },
@@ -88,7 +89,7 @@ export default {
       ],
       tags: ['Python', 'OpenCV', 'Arduino Uno', 'Servo control'],
       resumeBullets: [
-        'Used Python/OpenCV for face detection and position estimation; sent serial commands to an Arduino Uno controlling two MG996R pan and tilt servos.',
+        'Detected faces in OpenCV and sent pan and tilt commands over serial to an Arduino Uno driving two MG996R servos.',
         'Added smoothing, dead-zone handling, and calibration to improve tracking stability.'
       ],
       image: 'assets/tracking.jpg', alt: 'Watch the servo arm follow the face outlined on the laptop screen.',
@@ -125,7 +126,7 @@ export default {
       tags: ['ESP32', 'ESP32-CAM', 'LoRa', 'CRC / packet handling'],
       resumeBullets: [
         'Built an ESP32/LoRa telemetry platform for sensor-data transfer and ESP32-CAM image transmission.',
-        'Fragmented image payloads for reconstruction; used CRC validation and automated retry requests in the packet handler.'
+        'Split images into packets and implemented CRC checks and automatic retries for reconstruction over LoRa.'
       ],
       image: 'assets/lora.svg', alt: 'Concept illustration of a rover-to-base wireless telemetry link with image packets',
       caption: 'Concept illustration · not a project photograph', repoUrl: 'https://github.com/IbrahimXfuego/lora-telemetry-image-link', demoUrl: ''
@@ -149,7 +150,7 @@ export default {
   skills: [
     { number: '01', name: 'Embedded & electronics', note: 'Hands-on tools & interfaces', items: ['Embedded C/C++', 'Arduino · ESP8266 · ESP32-CAM', 'STM32F103 / Blue Pill', 'GPIO · ADC · timers · PWM', 'Interrupts · UART', 'Sensor & actuator interfacing', 'PlatformIO · ST-LINK · oscilloscope'] },
     { number: '02', name: 'Robotics & controls', note: 'Hands-on communication; control concepts & exposure', items: ['EtherCAT · SOEM', 'Multiple actuators · SDO / PDO', 'SYNC0 synchronization', 'Jetson-to-actuator communication', 'CAN bus · RS-422', 'ROS 2 · Nav2 · Gazebo', 'PID · CSP / CSV motion modes', 'Ruckig · Isaac Sim · FOC concepts'] },
-    { number: '03', name: 'Sensing & intelligence', note: 'Building on project experience', items: ['Python · OpenCV', 'Camera-based tracking', 'Jetson development exposure', 'Learning: estimation & IMU fusion', 'EMG classification & TinyML'] }
+    { number: '03', name: 'Sensing & intelligence', note: 'Building on project experience', items: ['Python · OpenCV', 'Camera-based tracking', 'Jetson development exposure', 'IMU fusion · quaternion ESKF', 'EMG classification & TinyML'] }
   ],
   experience: {
     role: 'Electronics & Control Systems Intern', company: 'Defence startup', period: 'Current',
@@ -158,12 +159,12 @@ export default {
     handsOn: 'Worked with EtherCAT and SOEM to connect Jetson hardware and multiple actuators, including SDO/PDO communication and SYNC0 synchronization.'
   },
   resume: {
-    summary: 'Robotics honours student working on embedded inference, multi-robot navigation and actuator communication.',
+    summary: 'Electronics and Computer Science undergraduate pursuing honours in Robotics. Built embedded systems for inertial stabilization, vision tracking and muscle-signal classification. Currently integrating Jetson hardware with EtherCAT actuators.',
     skills: [
-      ['Embedded', 'Embedded C/C++, Arduino, ESP8266, ESP32-CAM, STM32F103; GPIO, ADC, timers, PWM, interrupts, UART'],
-      ['Communication', 'EtherCAT, SOEM, SDO/PDO, SYNC0, Jetson-to-actuator integration; CAN bus and RS-422'],
-      ['Vision and controls', 'Python, OpenCV, servo tracking; familiarity with PID, CSP/CSV, Ruckig, Isaac Sim, motor-control and FOC concepts'],
-      ['Robotics and tools', 'ROS 2, Gazebo, Nav2, PyBullet, PlatformIO, oscilloscope, ST-LINK']
+      ['Programming', 'C, C++, Python, Git, PlatformIO, Arduino IDE'],
+      ['Embedded systems', 'STM32F103, ESP32-S3, ESP8266, FreeRTOS, UART, SPI, I2C, PWM, ST-LINK, oscilloscope'],
+      ['Robotics and control', 'ROS 2, Nav2, Gazebo, PyBullet, OpenCV, Kalman filtering, PI control, servo characterization'],
+      ['Communication', 'EtherCAT, SOEM, CAN bus, RS-422, LoRa, MQTT, Wi-Fi']
     ]
   },
   interests: [

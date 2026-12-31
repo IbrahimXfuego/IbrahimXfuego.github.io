@@ -29,14 +29,19 @@ assert(html.includes('Currently building') && html.includes('Completed work'));
 assert(html.includes('<style id="portfolio-theme">'), 'Selected palette is included in the static page');
 const workflow=await readFile('.github/workflows/deploy.yml','utf8');
 assert(workflow.includes('branches: [main]') && workflow.includes('actions/deploy-pages@v4'));
-console.log('Passed: assets, anchors, optional links, publication flags, content exclusions, accessibility styles, and Pages workflow.');
-
-assert.equal((html.match(/aria-current="step"/g)||[]).length,1);
-assert(html.includes('Hardware-in-the-loop tested') && html.includes('InMoov'));
-assert(html.includes('id="stabilization"') && html.includes('assets/grasp-demo.mp4'));
-
-assert(html.includes('40/40 correct final commands') && html.includes(data.profile.semesterMean));
-
+const emg = html.split('id="prosthetic"')[1].split('</article>')[0];
+assert.deepEqual([...emg.matchAll(/<a href="[^"]+"[^>]*>([^<]+)/g)].map(m=>m[1].trim()), ['Code','Paper','ML model']);
+assert(!emg.includes('<video') && !emg.includes('grasp-demo.mp4'));
+const completed = html.split('<h3>Completed work</h3>')[1];
+assert(completed && !completed.includes('id="prosthetic"'));
+for (const id of ['stabilization','tracking']) {
+  const card = completed.split('id="'+id+'"')[1].split('</article>')[0];
+  assert(card.includes('Completed prototype') && card.includes('src="assets/'+id+'.mp4"'));
+  assert(card.includes('poster="assets/'+id+'.jpg"'));
+  await access('dist/assets/'+id+'.jpg');
+}
+assert(html.includes(data.profile.semesterMean));
 assert(!html.includes('class="parts"') && !html.includes('-components.csv'));
 assert(html.includes('MPU-6500') && html.includes('Single-IMU Two-Axis Stabilization'));
-assert(!/predictive camera|gimbal|mpu6050/i.test(html));
+assert(!/predictive camera|mpu6050/i.test(html));
+console.log('Passed portfolio checks, completed prototypes, EMG links and demo assets.');
