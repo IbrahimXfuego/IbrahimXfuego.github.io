@@ -36,8 +36,8 @@ export default {
       bullets: [],
       tags: ['ESP32-S3', 'sEMG', 'PyBullet', 'TinyML'],
       resumeBullets: [
-        'Deployed a single-channel EMG classifier on an ESP32-S3 to control a 15-joint simulated hand. All 10,748 replay decisions matched the Python reference, with a median compute time of 9.68 ms.',
-        'Classified 86 of 100 five-gesture trials correctly across two sessions. Printed the InMoov hand for motor integration.'
+        'Combined Extra Trees, spectral LDA and logistic regression to classify five hand gestures from single-channel EMG. Classified 86 of 100 trials correctly across two sessions.',
+        'Deployed the ensemble on an ESP32-S3 to drive a 15-joint simulated hand. All 10,748 replay decisions matched Python, with a median compute time of 9.68 ms.'
       ],
       image: 'assets/hand.svg', alt: 'Illustration of the signal path to the prosthetic hand',
       caption: 'Design illustration · physical integration pending',
@@ -55,7 +55,7 @@ export default {
         'Recorded 2.69° pan and 2.10° tilt RMS pointing error over one 62.56-second hand-driven trial, estimated by the onboard IMU.'
       ],
       tags: ['STM32F103', 'MPU-6500', 'Embedded C', 'QB-ESKF'],
-      resumeBullets: ['Built a pan–tilt gimbal using one MPU-6500 and an STM32F103. Implemented a quaternion error-state Kalman filter, servo delay compensation and PI control in C.',
+      resumeBullets: ['Implemented a quaternion error-state Kalman filter (QB-ESKF) in C to estimate attitude and gyro bias from one IMU. Modeled servo response to compensate for delay in the two-axis PI controller.',
         'Recorded RMS pointing errors of 2.69° in pan and 2.10° in tilt during a 62.6-second powered trial, using the onboard attitude estimate.'],
       image: 'assets/stabilization.jpg', alt: 'Move the base and watch the wooden pointer as the servos compensate.',
       caption: 'Move the base and watch the wooden pointer as the servos compensate.', repoUrl: 'https://github.com/IbrahimXfuego/Single-IMU-Two-Axis-Stabilization', demoUrl: 'assets/stabilization.mp4'
@@ -107,7 +107,7 @@ export default {
       ],
       tags: ['ESP32-CAM', 'ESP8266', 'Telegram', 'IoT dashboard'],
       resumeBullets: [
-        'Built an ESP32-CAM security prototype and an ESP8266 access-control module with Telegram authorization and LCD feedback.',
+        'Paired ESP32-CAM video with an ESP8266 access controller for Telegram authorization and LCD feedback.',
         'Created an IoT dashboard with timestamped audit logs, threshold alerts, and remote device controls.'
       ],
       image: 'assets/security.svg', alt: 'Concept illustration of a camera node, remote approval, and access module',
@@ -148,23 +148,24 @@ export default {
 
   ],
   skills: [
-    { number: '01', name: 'Embedded & electronics', note: 'Hands-on tools & interfaces', items: ['Embedded C/C++', 'Arduino · ESP8266 · ESP32-CAM', 'STM32F103 / Blue Pill', 'GPIO · ADC · timers · PWM', 'Interrupts · UART', 'Sensor & actuator interfacing', 'PlatformIO · ST-LINK · oscilloscope'] },
-    { number: '02', name: 'Robotics & controls', note: 'Hands-on communication; control concepts & exposure', items: ['EtherCAT · SOEM', 'Multiple actuators · SDO / PDO', 'SYNC0 synchronization', 'Jetson-to-actuator communication', 'CAN bus · RS-422', 'ROS 2 · Nav2 · Gazebo', 'PID · CSP / CSV motion modes', 'Ruckig · Isaac Sim · FOC concepts'] },
-    { number: '03', name: 'Sensing & intelligence', note: 'Building on project experience', items: ['Python · OpenCV', 'Camera-based tracking', 'Jetson development exposure', 'IMU fusion · quaternion ESKF', 'EMG classification & TinyML'] }
+    { number: '01', name: 'Embedded & electronics', note: 'Hands-on tools & interfaces', items: ['Embedded C/C++', 'Arduino · ESP8266 · ESP32-CAM', 'STM32F103 / Blue Pill', 'GPIO · ADC · timers · PWM', 'Interrupts · UART · I2C · SPI', 'Hardware PWM · timer loopback', 'Sensor & actuator interfacing', 'PlatformIO · ST-LINK · oscilloscope'] },
+    { number: '02', name: 'Robotics & controls', note: 'Hands-on communication; control concepts & exposure', items: ['EtherCAT · SOEM', 'eRob actuator integration', 'SDO / PDO · SYNC0 synchronization', 'Jetson-to-actuator communication', 'System identification · servo modeling', 'PI control · delay compensation', 'CAN bus · RS-422', 'ROS 2 · Nav2 · Gazebo', 'PID · CSP / CSV motion modes', 'Ruckig · Isaac Sim · FOC concepts'] },
+    { number: '03', name: 'Estimation & machine learning', note: 'Embedded perception and inference', items: ['Python · OpenCV', 'Camera-based tracking', 'Extra Trees · LDA · logistic regression', 'MPU-6500 calibration · sensor fusion', 'Quaternion error-state Kalman filter (QB-ESKF)', 'State estimation · attitude and gyro bias', 'Machine learning · EMG classification', 'TinyML · on-device inference'] }
   ],
   experience: {
     role: 'Electronics & Control Systems Intern', company: 'Defence startup', period: 'Current',
-    description: 'Gaining practical experience at the intersection of electronics, control systems, and robotics.',
-    areas: ['EtherCAT / SOEM', 'Multiple actuators · SDO / PDO · SYNC0', 'Jetson-to-actuator communication', 'CAN bus · RS-422', 'Motor-control concepts & ESCs', 'Motion modes & trajectory generation', 'Isaac Sim', 'Computer vision & Jetson hardware', 'Electronics testing & system integration'],
-    handsOn: 'Worked with EtherCAT and SOEM to connect Jetson hardware and multiple actuators, including SDO/PDO communication and SYNC0 synchronization.'
+    description: 'My internship focuses on actuator communication, electronics testing and system integration.',
+    areas: ['EtherCAT / SOEM', 'eRob actuators · SDO / PDO · SYNC0', 'Jetson-to-actuator communication', 'CAN bus · RS-422', 'Motor-control concepts & ESCs', 'Motion modes & trajectory generation', 'Isaac Sim', 'Computer vision & Jetson hardware', 'Electronics testing & system integration'],
+    handsOn: 'Integrated multiple eRob actuators with a Jetson using SOEM over EtherCAT. Worked with SDOs for device configuration, PDOs for cyclic data exchange and SYNC0 for synchronization.'
   },
   resume: {
-    summary: 'Electronics and Computer Science undergraduate pursuing honours in Robotics. Built embedded systems for inertial stabilization, vision tracking and muscle-signal classification. Currently integrating Jetson hardware with EtherCAT actuators.',
+    summary: 'Electronics and Computer Science undergraduate pursuing honours in Robotics. Research interests include state estimation, sensor fusion and machine learning on microcontrollers for robotic control.',
     skills: [
-      ['Programming', 'C, C++, Python, Git, PlatformIO, Arduino IDE'],
-      ['Embedded systems', 'STM32F103, ESP32-S3, ESP8266, FreeRTOS, UART, SPI, I2C, PWM, ST-LINK, oscilloscope'],
-      ['Robotics and control', 'ROS 2, Nav2, Gazebo, PyBullet, OpenCV, Kalman filtering, PI control, servo characterization'],
-      ['Communication', 'EtherCAT, SOEM, CAN bus, RS-422, LoRa, MQTT, Wi-Fi']
+      ['Estimation and control', 'IMU sensor fusion, quaternion ESKF, gyro bias estimation, system identification, PI control'],
+      ['Machine learning', 'TinyML, EMG signal processing, Extra Trees, spectral LDA, logistic regression, on-device inference'],
+      ['Embedded systems', 'C, C++, Python, STM32, ESP32-S3, FreeRTOS, I2C, SPI, UART, PWM, PlatformIO, Git'],
+      ['Robotics and vision', 'eRob actuators, NVIDIA Jetson, ROS 2, Nav2, Gazebo, PyBullet, OpenCV'],
+      ['Communication', 'EtherCAT, SOEM, SDO/PDO, SYNC0, CAN bus, RS-422, LoRa, MQTT']
     ]
   },
   interests: [

@@ -39,7 +39,7 @@ inner = width - 2 * margin
 y = height - 27
 
 
-def row(markup, *, size=10.6, gap=2.1, indent=0, center=False, bullet=False):
+def row(markup, *, size=10.6, gap=1.8, indent=0, center=False, bullet=False):
     global y
     style = ParagraphStyle('resume', fontName=face, fontSize=size,
                            leading=size * 1.15, alignment=1 if center else 0,
@@ -87,18 +87,18 @@ section('Experience')
 job = data['experience']
 row('<b>'+escape(job['role'])+'</b>  |  '+escape(job['company'])+'  |  <i>'+escape(job['period'])+'</i>', size=11)
 row(escape(job['handsOn']), indent=15, bullet=True)
+section('Research and Ongoing Work')
+emg = projects['prosthetic']
+row('<b>'+escape(emg['title'])+'</b>  |  ESP32-S3, TinyML, PyBullet  |  '+
+    '  /  '.join(link(emg[k],label) for k,label in [('repoUrl','Code'),('paper','Preprint'),('model','ML model')]),size=11)
+for s in emg['resumeBullets']:
+    row(escape(s), indent=15, bullet=True)
 section('Completed Projects')
 project('stabilization', 'STM32F103, MPU-6500, Embedded C')
 project('tracking', 'Python, OpenCV, Arduino Uno')
 project('ros-nav', 'Nav2, SLAM Toolbox, Gazebo')
 project('rover', 'ESP32, ESP32-CAM, LoRa')
 project('surveillance', 'ESP8266, ESP32-CAM, Telegram')
-section('Research and Ongoing Work')
-emg = projects['prosthetic']
-row('<b>'+escape(emg['title'])+'</b>  |  ESP32-S3, TinyML, PyBullet  |  '+
-    '  /  '.join(link(emg[k],label) for k,label in [('repoUrl','Code'),('paper','Paper'),('model','ML model')]),size=11)
-for s in emg['resumeBullets']:
-    row(escape(s), indent=15, bullet=True)
 section('Education')
 row('<b>'+escape(profile['institution'])+'</b>  |  '+escape(profile['university'])+'  |  Expected '+profile['graduation'])
 row(escape(profile['degree'])+'  |  '+profile['honours']+'  |  Semester average (1–6) '+profile['semesterMean'])
