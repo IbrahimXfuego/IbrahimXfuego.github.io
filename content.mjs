@@ -30,18 +30,9 @@ export default {
   projects: [
     {
       id: 'prosthetic', published: true, featured: true, number: '01', group: 'building',
-      highlight: ['100%', '40/40 correct final commands', 'Rest, Open, Close and Point after confirmation in the recent replay. Across both sessions, 77/80 (96.25%). The five-gesture result across sessions was 86/100.'],
       title: 'EMG-Controlled Prosthetic Hand', status: 'In progress',
       category: 'EMBEDDED ROBOTICS',
       description: 'I replayed recorded muscle signals through a physical ESP32-S3 to control a simulated hand. The InMoov hand is printed. Motor integration comes next.',
-      timeline: [
-        ['done','Single-channel EMG','Compared classifiers for five gestures using recordings from my forearm.'],
-        ['done','On-device inference','Deployed my frozen ensemble on the ESP32-S3 and published the model and preprint.'],
-        ['done','3D printing','Printed the hand using the InMoov design by Gaël Langevin.'],
-        ['current','Hardware-in-the-loop tested','The ESP32 matched the Python reference on 10,748 replay updates. The PyBullet hand reached the correct pose in 82 of 100 trials.'],
-        ['next','Physical integration','Assemble tendons, connect the servo driver and calibrate finger travel.'],
-        ['next','Physical grasp tests','Measure grip, release and motion timing on the assembled hand.']
-      ],
       bullets: [],
       tags: ['ESP32-S3', 'sEMG', 'PyBullet', 'TinyML'],
       resumeBullets: [
@@ -50,23 +41,23 @@ export default {
       ],
       image: 'assets/hand.svg', alt: 'Illustration of the signal path to the prosthetic hand',
       caption: 'Design illustration · physical integration pending',
-      repoUrl: 'https://github.com/IbrahimXfuego/emg-controlled-robotic-hand', demoUrl: 'assets/grasp-demo.mp4',
+      repoUrl: 'https://github.com/IbrahimXfuego/emg-controlled-robotic-hand', demoUrl: '',
       paper: 'https://doi.org/10.5281/zenodo.25649539',
       model: 'https://github.com/IbrahimXfuego/single-channel-emg-esp32'
     },
     {
       id: 'stabilization', published: true, featured: true, number: '02', group: 'building',
-      title: 'Single-IMU Two-Axis Stabilization', status: 'In progress', category: 'INERTIAL CONTROL',
-      description: 'I’m building a pan and tilt mechanism to hold its orientation as the base moves. A single IMU on the tilt horn measures the motion that remains.',
+      title: 'Single-IMU Two-Axis Stabilization', status: 'Tested prototype', category: 'INERTIAL CONTROL',
+      description: 'I built a two-axis gimbal that uses one IMU to keep a pointer aimed in its starting direction as the base moves.',
       bullets: [
-        'Calibrated the MPU-6500 and checked STM32 timer output using hardware loopback.',
-        'Measured loaded tilt response and ran a first powered comparison between fixed PWM and feedback with pan held stationary.',
-        'Next I’ll repeat the tilt comparison, test both axes and evaluate whether a servo model can improve disturbance estimation and delay compensation.'
+        'Ran a quaternion-based error-state Kalman filter on the STM32 to estimate orientation and gyro bias.',
+        'Measured servo response under load and used a delay model to anticipate motion on both axes.',
+        'Recorded 2.69° pan and 2.10° tilt RMS pointing error over one 62.56-second hand-driven trial, estimated by the onboard IMU.'
       ],
-      tags: ['STM32F103', 'MPU-6500', 'Feedback control', 'System identification'],
-      resumeBullets: ['Calibrated one MPU-6500, verified STM32 PWM by timer loopback and measured loaded tilt response. Compared fixed PWM with feedback in an initial single-axis bench test.'],
-      image: 'assets/stabilization.svg', alt: 'Single IMU mounted on the tilt horn above the pan servo and moving base',
-      caption: 'Two-axis concept · single-axis feedback tested', repoUrl: '', demoUrl: ''
+      tags: ['STM32F103', 'MPU-6500', 'Embedded C', 'QB-ESKF'],
+      resumeBullets: ['Built a single-IMU pan–tilt stabilizer with an embedded quaternion estimator and delay compensation. Tested both axes under power.'],
+      image: 'assets/stabilization.jpg', alt: 'Move the base and watch the wooden pointer as the servos compensate.',
+      caption: 'Move the base and watch the wooden pointer as the servos compensate.', repoUrl: 'https://github.com/IbrahimXfuego/Single-IMU-Two-Axis-Stabilization', demoUrl: 'assets/stabilization.mp4'
     },
     {
       id: 'ros-nav', published: true, featured: false, number: '03', group: 'completed',
@@ -100,9 +91,8 @@ export default {
         'Used Python/OpenCV for face detection and position estimation; sent serial commands to an Arduino Uno controlling two MG996R pan and tilt servos.',
         'Added smoothing, dead-zone handling, and calibration to improve tracking stability.'
       ],
-      image: 'assets/tracker.svg', alt: 'Conceptual pan–tilt camera mechanism with a tracking target',
-      caption: 'Concept illustration · not a project photograph',
-      repoUrl: 'https://github.com/IbrahimXfuego/pan-tilt-face-tracking', demoUrl: ''
+      image: 'assets/tracking.jpg', alt: 'Watch the servo arm follow the face outlined on the laptop screen.',
+      caption: 'Watch the servo arm follow the face outlined on the laptop screen.', repoUrl: 'https://github.com/IbrahimXfuego/pan-tilt-face-tracking', demoUrl: 'assets/tracking.mp4'
     },
     {
       id: 'surveillance', published: true, featured: false, group: 'completed', number: '05',

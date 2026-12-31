@@ -36,3 +36,9 @@
 .project-body .project-result p{font-size:12px;line-height:1.5;margin:5px 0 0}
 .grade strong{color:var(--accent)}
 @media(max-width:600px){.project-result{align-items:flex-start;flex-direction:column;gap:6px}}
+
+/* Native controls and full-frame playback for portrait and landscape demos. */
+.project .demo-media{display:flex;flex-direction:column;justify-content:center;background:var(--bg);margin:0}
+.project .demo-media video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#080e13}
+#stabilization video{aspect-ratio:4/3}
+.project .demo-media figcaption{position:static;padding:12px 18px;font:13px/1.5 var(--sans);color:var(--muted);letter-spacing:normal}
